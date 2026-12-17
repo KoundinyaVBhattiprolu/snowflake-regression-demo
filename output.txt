@@ -1,0 +1,53 @@
+Rows: 1975  Nations: 25  Months: 79  From 1992-01-01 to 1998-07-01 
+
+==================== MODEL 1: REVENUE ~ ORDERS ====================
+
+Call:
+lm(formula = REVENUE ~ ORDERS, data = d)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-7562810 -1553362    16148  1613562  9882706 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  -336393    1152519  -0.292     0.77    
+ORDERS        151662       1517  99.977   <2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 2436000 on 1973 degrees of freedom
+Multiple R-squared:  0.8351,	Adjusted R-squared:  0.8351 
+F-statistic:  9995 on 1 and 1973 DF,  p-value: < 2.2e-16
+
+95% confidence intervals:
+                 2.5 %    97.5 %
+(Intercept) -2596675.4 1923888.7
+ORDERS        148687.4  154637.5
+
+============ MODEL 2: ORDERS ~ as.numeric(MONTH) + NATION ============
+                     Estimate  Std. Error  t value   Pr(>|t|)
+as.numeric(MONTH) 0.002450936 0.001121857 2.184712 0.02902871
+95% CI per day : 0.00025 0.00465 
+Slope per year : 0.895 orders per nation per year
+95% CI per year: 0.092 1.698 
+R-squared      : 0.0952 
+Adj. R-squared : 0.0836 
+Residual SE    : 34.6 orders
+
+R-squared with NATION only (no time trend): 0.093 
+
+======= MODEL 2b: ORDERS ~ as.numeric(MONTH) + NATION + DAYS =======
+                      Estimate   Std. Error   t value      Pr(>|t|)
+as.numeric(MONTH)  0.002467875 0.0009160181  2.694134  7.117760e-03
+DAYS              24.156499592 0.7734924637 31.230427 6.141114e-174
+95% CI for DAYS: 22.64 25.67 orders per extra day
+Slope per year : 0.901 orders per nation per year
+R-squared      : 0.3971 
+
+Out-of-control months in the view:
+         NATION      MONTH ORDERS     LCL DAYS
+ UNITED KINGDOM 1994-02-01    642 647.037   28
+
+Saved 4 plots to plots/
+Saved result charts to plots/
